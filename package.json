@@ -1,0 +1,4 @@
+{ "name": "foodloop", "private": true, "type": "module",
+  "scripts": { "start": "node backend/server.js", "demo": "node backend/server.js --demo", "test": "node --test backend/test.mjs" },
+  "engines": { "node": ">=22.13" } }
+
