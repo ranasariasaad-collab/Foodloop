@@ -51,8 +51,23 @@ const readPhoto = (f) => new Promise((ok, no) => {
 });
 
 // ---------- shells ----------
-const pub = (c) => `<header class="w r pad"><a class="brand" href="#/" style="text-decoration:none">${LEAF} FoodLoop</a><nav class="r g8 pubnav" style="font-size:14px;gap:16px"><a href="#/">Home</a><a href="#/about">About</a><a href="#/how">How it works</a><a href="#/impact">Impact</a><a href="#/contact">Contact</a>${user ? '<a class="btn" href="#/app">Open dashboard</a>' : '<a class="btn gh" href="#/login">Log in</a><a class="btn" href="#/register">Join FoodLoop</a>'}</nav></header><main class="w rise" style="padding:24px 20px 48px">${c}</main><footer class="w pad m">FoodLoop &nbsp; · &nbsp; <a href="#/how">How it works</a> &nbsp; · &nbsp; <a href="#/contact">Get support</a></footer>`;
-const shell = (c, unread) => `<div class="shell"><aside><div class="p16"><a class="brand wh" href="#/">${LEAF} FoodLoop</a><p class="who">${esc(user.name)}<br><span class="cap">${user.role === 'ngo' ? 'NGO' : user.role}</span></p></div><nav>${NAV[user.role].map(([s, l]) => `<a class="nv ${cur === s ? 'on' : ''}" href="#/${s}">${l}${s === 'notifications' && unread ? ` <span class="bd" style="background:#fff;margin-left:4px">${unread}</span>` : ''}</a>`).join('')}<button class="nv" data-act="logout">Log out</button></nav></aside><main class="rise">${c}</main></div>`;
+const menuButton = '<button class="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="m5 5 14 14M5 19 19 5"/></svg></button>';
+function toggleMenu(btn,open){
+ btn.setAttribute('aria-expanded',String(open));
+ document.getElementById('navigation').classList.toggle('expanded',open);
+}
+document.addEventListener('click',e=>{
+ const btn=root.querySelector('.menu-toggle');
+ if(!btn)return;
+ if(btn.contains(e.target))toggleMenu(btn,btn.getAttribute('aria-expanded')!=='true');
+ else if(btn.getAttribute('aria-expanded')==='true')toggleMenu(btn,false);
+});
+document.addEventListener('keydown',e=>{
+ const btn=root.querySelector('.menu-toggle[aria-expanded="true"]');
+ if(e.key==='Escape' && btn){toggleMenu(btn,false);btn.focus()}
+});
+const pub = (c) => `<header class="w r pad"><a class="brand" href="#/" style="text-decoration:none">${LEAF} FoodLoop</a>${menuButton}<nav id="navigation" aria-label="Main" class="r g8 pubnav"><a href="#/">Home</a><a href="#/about">About</a><a href="#/how">How it works</a><a href="#/impact">Impact</a><a href="#/contact">Contact</a>${user ? '<a class="btn" href="#/app">Open dashboard</a>' : '<a class="btn gh" href="#/login">Log in</a><a class="btn" href="#/register">Join FoodLoop</a>'}</nav></header><main class="w rise">${c}</main><footer class="w pad m">FoodLoop &nbsp; · &nbsp; <a href="#/how">How it works</a> &nbsp; · &nbsp; <a href="#/contact">Get support</a></footer>`;
+const shell = (c, unread) => `<div class="shell"><aside><div class="p16"><a class="brand wh" href="#/">${LEAF} FoodLoop</a>${menuButton}<p class="who">${esc(user.name)}<br><span class="cap">${user.role === 'ngo' ? 'NGO' : user.role}</span></p></div><nav id="navigation" aria-label="Dashboard">${NAV[user.role].map(([s, l]) => `<a class="nv ${cur === s ? 'on' : ''}" href="#/${s}">${l}${s === 'notifications' && unread ? ` <span class="bd" style="background:#fff;margin-left:4px">${unread}</span>` : ''}</a>`).join('')}<button class="nv" data-act="logout">Log out</button></nav></aside><main class="rise">${c}</main></div>`;
 const authBox = (title, body, foot) => { root.innerHTML = `<div class="auth"><form class="card col auth-box rise" data-form="${cur}"><a class="brand" href="#/">${LEAF} FoodLoop</a><h1 class="h2" style="margin:0">${title}</h1>${body}${foot ? `<p class="m">${foot}</p>` : ''}</form></div>`; };
 
 // ---------- public pages ----------
