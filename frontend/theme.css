@@ -69,9 +69,11 @@ form.r>input,form.r>select{min-height:44px}
  header.w{border-radius:18px;justify-content:space-between;gap:0}
  #navigation{display:none}
  #navigation.expanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;padding:12px 0 2px;margin-top:10px;border-top:1px solid #79988a55;gap:6px 12px}
- .pubnav a:not(.btn){padding-inline:8px}
+ header #navigation.expanded{gap:2px 12px;padding-top:6px}
+ .pubnav a:not(.btn),.pubnav a[href="#/app"]{grid-column:1/-1}
+ .pubnav a:not(.btn){padding-inline:8px;font-size:16px}
  .pubnav a:not(.btn):hover{background:#05966912;border-radius:10px}
- .pubnav .btn{padding:10px 12px}
+ .pubnav .btn{padding:10px 8px;margin-top:10px}
  .hero{gap:4%}
  .hero .btn{font-size:15px;padding:12px 16px;min-height:48px}
  .plate img{aspect-ratio:1/1.1;border-radius:26px}
@@ -110,11 +112,9 @@ form.r>input,form.r>select{min-height:44px}
  .auth-box{gap:12px}
  .hd{font-size:clamp(28px,8vw,40px)}
  .lead{font-size:16px}
- header #navigation.expanded{grid-template-columns:1fr;gap:4px}
- header .pubnav .btn{margin-top:4px}
 }
 @media screen and (max-width:359px){
- .impact,.hero .r,aside #navigation.expanded{grid-template-columns:1fr}
+ .impact,.hero .r,aside #navigation.expanded,header #navigation.expanded{grid-template-columns:1fr}
  .impact{padding:6px 14px}
  .impact .card{display:flex;align-items:center;gap:10px;padding:8px 0;text-align:left}
  .impact .card+.card{border-left:0;border-top:1px solid #ffffff35}
